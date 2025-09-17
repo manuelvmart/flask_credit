@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{% block title %} Creditos {% endblock %}</h1>
+     <button class="boton-agregar" id="modalBtn">Agregar Credito</button>
+     <button class="boton-charts" id="modalBtncharts">Charts</button>
+        <section>
+          <!-- Tabla de creditos-->
+      <div class="table-scroll">
+        <table>
+          <tr>
+            <th>ID</th>
+            <th>CLIENTE</th>
+            <th>MONTO</th>
+            <th>TASA</th>
+            <th>PLAZO</th>
+            <th>FECHA OTORGAMIENTO</th>
+            <th>ACCIONES</th>
+          </tr>
+    {% for credit in credits %}
+    
+  
+   
+          <tr>
+            <td>{{ credit['id'] }}</td>
+            <td>{{ credit['cliente'] }}</td>
+            <td>{{ credit['monto'] }}</td>
+            <td>{{ credit['tasa_interes'] }}</td>
+            <td>{{ credit['plazo'] }}</td>
+            <td>{{ credit['fecha_otorgamiento'] }}</td>
+            <td>
+                <button class="boton-editar" data-id="{{ credit['id'] }}" data-action="edit">Editar</button>
+                   <button class="boton-eliminar" data-id="{{ credit['id'] }}">Eliminar</button>
+          </tr>
+           {% endfor %}
+        </table>
+      </div>
+    </section>
+
+    <a
+      class="bear-link"
+      href="https://www.linkedin.com/in/manuel-vergara-vmm33/"
+      target="_blank"
+      rel="noreferrer noopener"
+    >
+    <!-- Imagen mia  -->
+     <img src="static/images/me.jpeg" alt="" style="width: 77.8px; height: 93.3px;">
+    </a>
+<!-- Modal para la edicion y registro de creditos -->
+    <div id="myModal" class="modal">
+   <div class="modal-content">
+      <span class="close">&times;</span>
+      <p id="modal-text">Agregar Credito</p>
+     <hr>
+<!-- Formulario de editar y agregar< -->
+<form action="" method="POST">
+  <div class="form-container">
+
+
+     <div class="input-container">
+         <input type="text" 
+           placeholder="cliente" 
+           name="cliente" 
+           id="cliente" 
+           class="input-field"
+           value="{{ request.form.get('cliente', '') }}"
+           {% if 'cliente' in form_errors %}aria-invalid="true"{% endif %}
+           >
+    <label class="input-label" for="cliente">Cliente</label>
+    {% if 'cliente' in form_errors %}
+    <div class="error-message" role="alert">{{ form_errors.cliente }}</div>
+    {% endif %}
+     </div>
+        <div class="input-container">
+            <input type="text" placeholder="Monto" name="monto" id="monto" class="input-field" 
+                 value="{{ request.form.get('monto', '') }}"
+             {% if 'monto' in form_errors %}aria-invalid="true"{% endif %}
+            >
+             <label class="input-label" for="monto">Monto</label>
+             {% if 'monto' in form_errors %}
+    <div class="error-message" role="alert">{{ form_errors.monto }}</div>
+    {% endif %}
+           
+        </div>
+        <div class="input-container">
+            <input type="text" placeholder="Tasa" name="tasa" id="tasa" class="input-field"
+                value="{{ request.form.get('tasa', '') }}" {% if 'tasa' in form_errors %}aria-invalid="true"{% endif %}
+            >
+             <label class="input-label" for="tasa">tasa</label>
+             {% if 'tasa' in form_errors %}
+    <div class="error-message" role="alert">{{ form_errors.tasa }}</div>
+    {% endif %}
+        </div>
+         <div class="input-container">
+    <input type="text" placeholder="Plazo" name="plazo" id="plazo"
+     class="input-field"     value="{{ request.form.get('plazo', '') }}" {% if 'plazo' in form_errors %}aria-invalid="true"{% endif %}
+            >
+             <label class="input-label" for="plazo">Plazo</label>
+             {% if 'monto' in form_errors %}
+    <div class="error-message" role="alert">{{ form_errors.plazo }}</div>
+    {% endif %}
+         </div>
+ <div class="input-container">
+    <input type="date" placeholder="Fecha" name="fecha" id="fecha" class="input-field" 
+        value="{{ request.form.get('fecha', '') }}"
+      {% if 'fecha' in form_errors %}aria-invalid="true"{% endif %}
+            >
+             <label class="input-label" for="fecha">Fecha</label>
+             {% if 'fecha' in form_errors %}
+    <div class="error-message" role="alert">{{ form_errors.fecha }}</div>
+    {% endif %}
+ </div>
+ 
+
+    </div>
+<div style="text-align: center; align-items: center;">
+        <button class="boton-agregar-model" type="submit">Agregar</button>
+    </div>
+</form>
+
+   </div>
+</div>
+
+<!-- Modal para las gráficas -->
+<div id="modalCharts" class="modal">
+    <div class="modal-content">
+        <span class="close close-charts">&times;</span>
+        <div class="charts-container">
+            <canvas id="graficaTotal"></canvas>
+            <canvas id="graficaClientes"></canvas>
+            <canvas id="graficaMontos"></canvas>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
